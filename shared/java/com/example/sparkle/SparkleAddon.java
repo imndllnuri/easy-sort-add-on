@@ -49,7 +49,7 @@ public class SparkleAddon implements EasySortAddon {
 
 		// A button on the inventory screens and a key in Controls. It needs the Sparkle talent.
 		// The handler runs on the server, after Easy Sort has checked the talent and the screen.
-		SPARKLE_ACTION = registrar.action("sparkle").talent(SPARKLE)
+		SPARKLE_ACTION = registrar.action("sparkle").talent(SPARKLE).inGame()
 				.icon("...##...",
 						"...##...",
 						"..####..",
