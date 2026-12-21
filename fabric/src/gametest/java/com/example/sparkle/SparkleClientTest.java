@@ -1,0 +1,89 @@
+package com.example.sparkle;
+
+import com.easysort.api.EasySortApi;
+import com.easysort.core.talent.DeskLayout;
+import com.easysort.core.talent.Talent;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffects;
+
+/**
+ * Proves the add-on works in a real game window: the talent can be learned, and the key and the
+ * button run the handler on the server. Run it with: xvfb-run -a ./gradlew runClientGameTest
+ */
+public class SparkleClientTest implements FabricClientGameTest {
+
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext world = context.worldBuilder().create()) {
+			world.getConnection().waitForChunksRender();
+
+			// Easy Sort loaded this add-on, and its things exist.
+			check(Talent.byId("easy_sort_sparkle:sparkle") == SparkleAddon.SPARKLE, "the Sparkle talent should be registered");
+			check(DeskLayout.tabs().contains(SparkleAddon.TAB), "the Sparkle tab should be on the desk");
+
+			// Bind the key (they start unbound), then open the inventory.
+			context.computeOnClient(client -> {
+				for (KeyMapping mapping : client.options.keyMappings) {
+					if (mapping.getName().equals("key.easy_sort_sparkle.sparkle")) {
+						mapping.setKey(InputConstants.Type.KEYBOARD.getOrCreate(InputConstants.KEY_J));
+						KeyMapping.resetMapping();
+					}
+				}
+				return null;
+			});
+			context.getInput().pressKey(options -> options.keyInventory);
+			context.waitTicks(5);
+			check(context.computeOnClient(c -> c.gui.screen() instanceof AbstractContainerScreen<?>), "the inventory should open");
+
+			// Without the talent nothing happens.
+			context.getInput().pressKey(InputConstants.KEY_J);
+			context.waitTicks(5);
+			check(SparkleAddon.SPARKLES.get() == 0, "the key must do nothing before the talent is learned");
+			context.takeScreenshot("sparkle-locked");
+
+			// Learn it (the talent command is for testing; players use the Scribing Desk).
+			world.getServer().runCommand("easysort talent grant @a easy_sort_sparkle:sparkle");
+			context.waitTicks(10);
+			check(world.getServer().computeOnServer(s -> {
+				ServerPlayer player = s.getPlayerList().getPlayers().get(0);
+				return EasySortApi.hasTalent(player, SparkleAddon.SPARKLE);
+			}), "the player should have the talent now");
+
+			context.getInput().pressKey(InputConstants.KEY_J);
+			context.waitTicks(5);
+			check(SparkleAddon.SPARKLES.get() == 1, "the key should work once the talent is learned");
+
+			// The button does the same: find it on the screen and click it with the mouse.
+			AbstractWidget button = context.computeOnClient(client -> {
+				for (var child : client.gui.screen().children()) {
+					if (child instanceof AbstractWidget widget && widget.getMessage().getString().equals("Sparkle")) {
+						return widget;
+					}
+				}
+				return null;
+			});
+			check(button != null, "the Sparkle button should be on the inventory screen");
+			double scale = context.computeOnClient(client -> (double) client.getWindow().getGuiScale());
+			context.getInput().setCursorPos((button.getX() + button.getWidth() / 2.0) * scale, (button.getY() + button.getHeight() / 2.0) * scale);
+			context.waitTick();
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(5);
+			check(SparkleAddon.SPARKLES.get() == 2, "the button should work too");
+			check(context.computeOnClient(client -> client.player.hasEffect(MobEffects.GLOWING)), "the handler should have made the player glow");
+			context.takeScreenshot("sparkle-unlocked");
+		}
+	}
+
+	private static void check(boolean condition, String message) {
+		if (!condition) {
+			throw new AssertionError(message);
+		}
+	}
+}

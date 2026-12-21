@@ -1,0 +1,51 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+}
+
+base.archivesName = 'easy-sort-example-addon-fabric'
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version.toInteger())
+	withSourcesJar()
+}
+
+// The add-on's own code and assets are the same for both loaders: they live in ../shared.
+sourceSets.main.java.srcDir('../shared/java')
+sourceSets.main.resources.srcDir('../shared/resources')
+
+loom {
+	mods {
+		"easy_sort_sparkle" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "easy_sort_sparkle-test"
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+	// Easy Sort itself: the Fabric jar from its release page, put in ../libs. The API is the package com.easysort.api.
+	implementation files("../libs/easy-sort-fabric-${easy_sort_version}.jar")
+}
+
+repositories {
+	maven { url = 'https://maven.modmuss50.me/' }
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+		expand 'version': project.version
+	}
+}

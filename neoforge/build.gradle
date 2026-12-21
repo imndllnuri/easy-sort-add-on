@@ -1,0 +1,43 @@
+plugins {
+	id 'net.neoforged.moddev'
+}
+
+base.archivesName = 'easy-sort-example-addon-neoforge'
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(java_version.toInteger())
+	withSourcesJar()
+}
+
+// The add-on's own code and assets are the same for both loaders: they live in ../shared.
+sourceSets.main.java.srcDir('../shared/java')
+sourceSets.main.resources.srcDir('../shared/resources')
+
+neoForge {
+	version = neoforge_version
+
+	runs {
+		client {
+			client()
+			gameDirectory = this.mkdir(this.file('runs/client'))
+		}
+	}
+
+	mods {
+		"easy_sort_sparkle" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// Easy Sort itself: the NeoForge jar from its release page, put in ../libs.
+	implementation files("../libs/easy-sort-neoforge-${easy_sort_version}.jar")
+}
+
+processResources {
+	inputs.property 'version', project.version
+	filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+		expand 'version': project.version
+	}
+}

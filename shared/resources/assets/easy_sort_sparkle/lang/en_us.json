@@ -1,0 +1,20 @@
+{
+	"item.easy_sort_sparkle.scroll_sparkle": "Scroll of Sparkle",
+	"item.easy_sort_sparkle.scroll_big_sparkle": "Scroll of Big Sparkle",
+	"item.easy_sort_sparkle.scroll_sparkle_power": "Scroll of Sparkle Power",
+
+	"easy_sort_sparkle.talent.sparkle": "Sparkle",
+	"easy_sort_sparkle.talent.big_sparkle": "Big Sparkle",
+	"easy_sort_sparkle.talent.sparkle_power": "Sparkle Power",
+
+	"easy_sort_sparkle.desk.about.sparkle": "Lets you make yourself glow with one button.",
+	"easy_sort_sparkle.desk.about.big_sparkle": "The glow lasts four times longer.",
+	"easy_sort_sparkle.desk.about.sparkle_power": "Makes the sparkle stronger.",
+
+	"easy_sort_sparkle.desk.tab.sparkle": "Sparkle",
+	"easy_sort_sparkle.desk.shine": "Shine",
+
+	"key.easy_sort_sparkle.sparkle": "Sparkle",
+	"easy_sort_sparkle.button.sparkle": "Sparkle",
+	"easy_sort_sparkle.message.sparkle": "Sparkle! You glow for %s seconds."
+}

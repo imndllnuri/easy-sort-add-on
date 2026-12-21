@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "easy_sort_sparkle",
+	"version": "${version}",
+	"name": "Easy Sort: Sparkle (example add-on)",
+	"description": "A small add-on that shows how to extend Easy Sort: a desk tab, two talents, an upgrade, and a button with a key.",
+	"authors": ["imndllnuri"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"easysort": [
+			"com.example.sparkle.SparkleAddon"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"easy-sort": ">=1.8.0-beta.1"
+	}
+}
