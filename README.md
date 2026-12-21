@@ -23,8 +23,8 @@ libs/          put the Easy Sort jars here (not in git)
 
 ## Build
 
-1. Get Easy Sort jars **that contain the extension API**. The API is not in the published 1.8.0-beta.1 yet, so build Easy Sort from the `feat/extension-api` branch (`./gradlew build`) and copy
-   `fabric/build/libs/easy-sort-<version>.jar` to `libs/easy-sort-fabric-1.8.0-beta.1.jar`, and the same from `neoforge/` to `libs/easy-sort-neoforge-1.8.0-beta.1.jar`
+1. Get Easy Sort jars **that contain the extension API**. The API is not in the published 1.8.0-beta.2 yet, so build Easy Sort from the `feat/extension-api` branch (`./gradlew build`) and copy
+   `fabric/build/libs/easy-sort-<version>.jar` to `libs/easy-sort-fabric-1.8.0-beta.2.jar`, and the same from `neoforge/` to `libs/easy-sort-neoforge-1.8.0-beta.2.jar`
    (the file names must match `easy_sort_version` in `gradle.properties`).
 2. `./gradlew build`
 

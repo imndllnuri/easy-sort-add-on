@@ -17,6 +17,6 @@
 		"minecraft": "26.3",
 		"java": ">=25",
 		"fabric-api": "*",
-		"easy-sort": ">=1.8.0-beta.1"
+		"easy-sort": ">=1.8.0-beta.2"
 	}
 }
