@@ -45,6 +45,10 @@ public class SparkleAddon implements EasySortAddon {
 		// A new page of the desk. Its title is the language key "easy_sort_sparkle.desk.tab.sparkle".
 		TAB = registrar.tab("sparkle");
 
+		// Every add-on needs a handbook. This one has one chapter of its own ("basics"); the talents and the upgrade
+		// get their chapters by themselves. The texts are in the language file, and the model in assets/.../items/handbook.json.
+		registrar.book("basics");
+
 		// A talent in the first row. Learning it costs 3 XP levels, 1 gold nugget and paper (paper is always added).
 		SPARKLE = registrar.talent("sparkle").tier(1).xpLevels(3).material("minecraft:gold_nugget", 1)
 				.place(TAB, "shine", 0, 0).register();

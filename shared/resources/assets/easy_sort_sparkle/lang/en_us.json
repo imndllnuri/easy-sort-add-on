@@ -1,4 +1,7 @@
 {
+	"item.easy_sort_sparkle.handbook": "Sparkle Handbook",
+	"easy_sort_sparkle.book.basics.title": "Basics",
+	"easy_sort_sparkle.book.basics.text": "Sparkle is a small add-on that shows how to extend Easy Sort.\n\n# Sparkle\n- Learn the Sparkle talent at the Scribing Desk, on the Sparkle tab.\n- Press the Sparkle button on an inventory screen, or its key (set it in Controls).\n- You glow for a few seconds.\n\n# Big Sparkle\nThe glow lasts four times longer.\n\n# Pedestal\nRight-click a Sparkle Pedestal and press the button to count sparkles.",
 	"item.easy_sort_sparkle.scroll_sparkle": "Scroll of Sparkle",
 	"item.easy_sort_sparkle.scroll_big_sparkle": "Scroll of Big Sparkle",
 	"item.easy_sort_sparkle.scroll_sparkle_power": "Scroll of Sparkle Power",

@@ -176,6 +176,26 @@ public class ClientTestMod {
 				check(saved == 1, "the click should change the block entity on the server, got " + saved);
 				check(((PedestalScreen) mc.gui.screen()).getMenu().sparkles() == 1, "the client should see the number");
 			});
+
+			// 4. The add-on's own handbook opens with a right click.
+			once("close the pedestal screen", () -> mc.player.closeContainer());
+			once("hold the book, remove the block", () -> {
+				var server = mc.getSingleplayerServer();
+				server.submit(() -> {
+					var player = server.getPlayerList().getPlayers().get(0);
+					player.level().setBlockAndUpdate(pedestal, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+					player.getInventory().setItem(player.getInventory().getSelectedSlot(), new net.minecraft.world.item.ItemStack(
+							net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("easy_sort_sparkle", "handbook"))));
+				}).join();
+			});
+			pause(10);
+			once("right click", () -> {
+				long window = mc.getWindow().handle();
+				MouseButtonInfo right = new MouseButtonInfo(InputConstants.MOUSE_BUTTON_RIGHT, 0);
+				mc.mouseHandler.onButton(window, right, 1);
+				mc.mouseHandler.onButton(window, right, 0);
+			});
+			until("the handbook opens", 100, () -> mc.gui.screen() != null && mc.gui.screen().getClass().getSimpleName().equals("HandbookScreen"));
 		}
 
 		private static void once(String name, Runnable action) {

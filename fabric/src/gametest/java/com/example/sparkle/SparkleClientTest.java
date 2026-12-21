@@ -117,6 +117,23 @@ public class SparkleClientTest implements FabricClientGameTest {
 			int saved = world.getServer().computeOnServer(s -> ((PedestalBlockEntity) s.overworld().getBlockEntity(pedestal)).sparkles());
 			check(saved == 1, "the click should change the block entity on the server, got " + saved);
 			check(context.computeOnClient(c -> ((PedestalScreen) c.gui.screen()).getMenu().sparkles() == 1), "the client should see the new number");
+
+			// The add-on's own handbook: read it with a right click, with the table of contents of this add-on.
+			context.getInput().pressKey(options -> options.keyInventory);
+			context.waitTicks(3);
+			world.getServer().computeOnServer(s -> {
+				ServerPlayer player = s.getPlayerList().getPlayers().get(0);
+				player.level().setBlockAndUpdate(pedestal, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+				player.getInventory().setItem(player.getInventory().getSelectedSlot(), new net.minecraft.world.item.ItemStack(
+						net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("easy_sort_sparkle", "handbook"))));
+				return null;
+			});
+			context.waitTicks(5);
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+			context.waitTicks(10);
+			Object book = context.computeOnClient(client -> client.gui.screen());
+			check(book != null && book.getClass().getSimpleName().equals("HandbookScreen"), "the Sparkle handbook should open, got " + book);
+			context.takeScreenshot("sparkle-handbook");
 		}
 	}
 
