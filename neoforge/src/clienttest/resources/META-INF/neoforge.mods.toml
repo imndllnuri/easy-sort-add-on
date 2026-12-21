@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="easy_sort_sparkle_clienttest"
+version="1.0.0"
+displayName="Easy Sort Sparkle click test"
+description='''
+Only for tests: plays the game with real keys and clicks.
+'''
+
+[[dependencies.easy_sort_sparkle_clienttest]]
+    modId="easy_sort_sparkle"
+    type="required"
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"

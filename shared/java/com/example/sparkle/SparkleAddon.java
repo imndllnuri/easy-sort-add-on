@@ -3,6 +3,11 @@ package com.example.sparkle;
 import com.easysort.api.EasySortAddon;
 import com.easysort.api.EasySortApi;
 import com.easysort.api.EasySortRegistrar;
+import com.easysort.api.Registered;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.MapColor;
 import com.easysort.core.action.AddonAction;
 import com.easysort.core.talent.DeskLayout;
 import com.easysort.core.talent.Talent;
@@ -27,6 +32,11 @@ public class SparkleAddon implements EasySortAddon {
 	public static Upgrade SPARKLE_POWER;
 	public static AddonAction SPARKLE_ACTION;
 
+	// Things you ask for now and get later: call get() when the game is running, never inside register().
+	public static Registered<PedestalBlock> PEDESTAL;
+	public static Registered<BlockEntityType<PedestalBlockEntity>> PEDESTAL_ENTITY;
+	public static Registered<MenuType<PedestalMenu>> PEDESTAL_MENU;
+
 	/** Counts how many times the button or key worked. Only the tests read this. */
 	public static final AtomicInteger SPARKLES = new AtomicInteger();
 
@@ -46,6 +56,14 @@ public class SparkleAddon implements EasySortAddon {
 		// An upgrade with two steps. Each step costs XP levels and one gold ingot.
 		SPARKLE_POWER = registrar.upgrade("sparkle_power").needs(SPARKLE).steps(4, 8).material("minecraft:gold_ingot", 1)
 				.place(TAB, "shine", 1, 0).register();
+
+		// A block with an item, a block entity that keeps data, and a menu. Easy Sort makes them for you
+		// on Fabric and NeoForge, so this code is the same for both. The screen is in SparkleClient.
+		var content = registrar.content();
+		PEDESTAL = content.blockWithItem("pedestal", PedestalBlock::new,
+				p -> p.mapColor(MapColor.GOLD).strength(2.0F).sound(SoundType.METAL));
+		PEDESTAL_ENTITY = content.blockEntity("pedestal", PedestalBlockEntity::new, PEDESTAL);
+		PEDESTAL_MENU = content.menu("pedestal", PedestalMenu::new);
 
 		// A button on the inventory screens and a key in Controls. It needs the Sparkle talent.
 		// The handler runs on the server, after Easy Sort has checked the talent and the screen.

@@ -10,6 +10,9 @@
 	"entrypoints": {
 		"easysort": [
 			"com.example.sparkle.SparkleAddon"
+		],
+		"easysort-client": [
+			"com.example.sparkle.SparkleClient"
 		]
 	},
 	"depends": {

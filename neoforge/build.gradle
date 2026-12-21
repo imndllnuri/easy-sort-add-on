@@ -13,13 +13,37 @@ java {
 sourceSets.main.java.srcDir('../shared/java')
 sourceSets.main.resources.srcDir('../shared/resources')
 
+sourceSets {
+	clienttest {
+		compileClasspath += sourceSets.main.output
+		runtimeClasspath += sourceSets.main.output
+	}
+}
+
+configurations {
+	clienttestImplementation.extendsFrom implementation
+}
+
 neoForge {
 	version = neoforge_version
 
 	runs {
+		// Starts the real game in a window and plays it with real keys and clicks. Run it with: scripts/neoforge-client-test.sh
+		clientTest {
+			client()
+			gameDirectory = this.mkdir(this.file('runs/clienttest'))
+			sourceSet = sourceSets.clienttest
+			systemProperty 'easysort.clienttest', 'true'
+		}
 		client {
 			client()
 			gameDirectory = this.mkdir(this.file('runs/client'))
+		}
+		// A dedicated server with no screen: scripts/server-boot-test.sh neoforge
+		server {
+			server()
+			gameDirectory = this.mkdir(this.file('runs/server'))
+			programArguments.add('--nogui')
 		}
 	}
 
@@ -27,10 +51,19 @@ neoForge {
 		"easy_sort_sparkle" {
 			sourceSet sourceSets.main
 		}
+		"easy_sort_sparkle_clienttest" {
+			sourceSet sourceSets.clienttest
+		}
 	}
 }
 
+neoForge {
+	addModdingDependenciesTo(sourceSets.clienttest)
+}
+
 repositories {
+	// For testing a build of Easy Sort that is not published yet: ./gradlew build -PeasySortLocal=/path/to/easy-sort/build/api-maven
+	if (project.hasProperty('easySortLocal') && project.property('easySortLocal')) { maven { url = file(project.property('easySortLocal')) } }
 	maven { url = 'https://raw.githubusercontent.com/imndllnuri/easy-sort-api/main/maven' }
 }
 

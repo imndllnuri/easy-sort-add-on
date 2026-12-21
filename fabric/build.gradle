@@ -40,6 +40,8 @@ dependencies {
 }
 
 repositories {
+	// For testing a build of Easy Sort that is not published yet: ./gradlew build -PeasySortLocal=/path/to/easy-sort/build/api-maven
+	if (project.hasProperty('easySortLocal') && project.property('easySortLocal')) { maven { url = file(project.property('easySortLocal')) } }
 	maven { url = 'https://raw.githubusercontent.com/imndllnuri/easy-sort-api/main/maven' }
 	maven { url = 'https://maven.modmuss50.me/' }
 }

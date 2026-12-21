@@ -78,6 +78,45 @@ public class SparkleClientTest implements FabricClientGameTest {
 			check(SparkleAddon.SPARKLES.get() == 2, "the button should work too");
 			check(context.computeOnClient(client -> client.player.hasEffect(MobEffects.GLOWING)), "the handler should have made the player glow");
 			context.takeScreenshot("sparkle-unlocked");
+
+			// A key with no screen open: close the inventory and press it while playing.
+			context.getInput().pressKey(options -> options.keyInventory);
+			context.waitTicks(5);
+			check(context.computeOnClient(c -> c.gui.screen() == null), "the inventory should close");
+			context.getInput().pressKey(InputConstants.KEY_J);
+			context.waitTicks(5);
+			check(SparkleAddon.SPARKLES.get() == 3, "the key should work while playing, with no screen open");
+
+			// The block, block entity, menu and screen the add-on registered through Easy Sort.
+			net.minecraft.core.BlockPos pedestal = world.getServer().computeOnServer(s -> {
+				ServerPlayer player = s.getPlayerList().getPlayers().get(0);
+				net.minecraft.core.BlockPos pos = player.blockPosition().offset(2, 0, 0);
+				player.level().setBlockAndUpdate(pos, SparkleAddon.PEDESTAL.get().defaultBlockState());
+				return pos;
+			});
+			context.waitTicks(5);
+			context.getInput().lookAt(pedestal);
+			context.waitTick();
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+			context.waitTicks(10);
+			check(context.computeOnClient(c -> c.gui.screen() instanceof PedestalScreen), "right-clicking the pedestal should open its screen");
+			AbstractWidget press = context.computeOnClient(client -> {
+				for (var child : client.gui.screen().children()) {
+					if (child instanceof AbstractWidget widget && widget.getMessage().getString().equals("Add a sparkle")) {
+						return widget;
+					}
+				}
+				return null;
+			});
+			check(press != null, "the pedestal screen should have its button");
+			context.takeScreenshot("sparkle-pedestal");
+			context.getInput().setCursorPos((press.getX() + press.getWidth() / 2.0) * scale, (press.getY() + press.getHeight() / 2.0) * scale);
+			context.waitTick();
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(5);
+			int saved = world.getServer().computeOnServer(s -> ((PedestalBlockEntity) s.overworld().getBlockEntity(pedestal)).sparkles());
+			check(saved == 1, "the click should change the block entity on the server, got " + saved);
+			check(context.computeOnClient(c -> ((PedestalScreen) c.gui.screen()).getMenu().sparkles() == 1), "the client should see the new number");
 		}
 	}
 

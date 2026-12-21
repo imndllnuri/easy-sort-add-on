@@ -14,6 +14,10 @@
 	"easy_sort_sparkle.desk.tab.sparkle": "Sparkle",
 	"easy_sort_sparkle.desk.shine": "Shine",
 
+	"block.easy_sort_sparkle.pedestal": "Sparkle Pedestal",
+	"easy_sort_sparkle.pedestal.press": "Add a sparkle",
+	"easy_sort_sparkle.pedestal.count": "Sparkles: %s",
+
 	"key.easy_sort_sparkle.sparkle": "Sparkle",
 	"easy_sort_sparkle.button.sparkle": "Sparkle",
 	"easy_sort_sparkle.message.sparkle": "Sparkle! You glow for %s seconds."
