@@ -35,11 +35,12 @@ dependencies {
 	implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
-	// Easy Sort itself: the Fabric jar from its release page, put in ../libs. The API is the package com.easysort.api.
-	implementation files("../libs/easy-sort-fabric-${easy_sort_version}.jar")
+	// Easy Sort itself, from the easy-sort-api Maven repository (see repositories below). The API is the package com.easysort.api.
+	implementation "com.easysort:easy-sort-fabric:${easy_sort_version}"
 }
 
 repositories {
+	maven { url = 'https://raw.githubusercontent.com/imndllnuri/easy-sort-api/main/maven' }
 	maven { url = 'https://maven.modmuss50.me/' }
 }
 

@@ -30,9 +30,13 @@ neoForge {
 	}
 }
 
+repositories {
+	maven { url = 'https://raw.githubusercontent.com/imndllnuri/easy-sort-api/main/maven' }
+}
+
 dependencies {
-	// Easy Sort itself: the NeoForge jar from its release page, put in ../libs.
-	implementation files("../libs/easy-sort-neoforge-${easy_sort_version}.jar")
+	// Easy Sort itself, from the easy-sort-api Maven repository. The API is the package com.easysort.api.
+	implementation "com.easysort:easy-sort-neoforge:${easy_sort_version}"
 }
 
 processResources {

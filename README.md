@@ -18,14 +18,11 @@ All of it is in one file: `shared/java/com/example/sparkle/SparkleAddon.java`. B
 shared/        the add-on code and assets (same for Fabric and NeoForge)
 fabric/        Fabric project (entrypoint "easysort" in fabric.mod.json) + a client test
 neoforge/      NeoForge project (calls EasySortApi.registerAddon in the mod constructor)
-libs/          put the Easy Sort jars here (not in git)
 ```
 
 ## Build
 
-1. Get Easy Sort jars **that contain the extension API**. The API is not in the published 1.8.0-beta.2 yet, so build Easy Sort from the `feat/extension-api` branch (`./gradlew build`) and copy
-   `fabric/build/libs/easy-sort-<version>.jar` to `libs/easy-sort-fabric-1.8.0-beta.2.jar`, and the same from `neoforge/` to `libs/easy-sort-neoforge-1.8.0-beta.2.jar`
-   (the file names must match `easy_sort_version` in `gradle.properties`).
+1. Nothing to download: Easy Sort comes from the [easy-sort-api](https://github.com/imndllnuri/easy-sort-api) Maven repository (already set in `fabric/build.gradle` and `neoforge/build.gradle`).
 2. `./gradlew build`
 
 ## Test in a real game window
